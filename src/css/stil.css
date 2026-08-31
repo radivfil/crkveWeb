@@ -124,10 +124,20 @@ p { margin: 0 0 1rem; }
 
 /* --------------------------------------------------------------- hero */
 .hero { position: relative; min-height: 78vh; display: grid; align-items: end; }
-.hero-slika { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* object-position drži vrh crkve (križ, zvonik) u kadru — bez toga se pri
+   rezanju vidi samo zid i ne prepozna se da je riječ o crkvi.
+   PROMIJENI: prilagodi postotak fotografiji župe (0% = vrh, 50% = sredina). */
+.hero-slika {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+}
 .hero-preklop {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(40, 12, 18, .35) 0%, rgba(40, 12, 18, .78) 78%);
+  /* svjetliji vrh da se fotografija vidi, tamno dno zbog čitljivosti teksta */
+  background: linear-gradient(180deg,
+    rgba(40, 12, 18, .12) 0%,
+    rgba(40, 12, 18, .38) 42%,
+    rgba(40, 12, 18, .82) 100%);
 }
 .hero-sadrzaj { position: relative; padding: 4.5rem 0 3.5rem; color: var(--boja-svijetla); }
 .hero-sadrzaj h1 { color: #fff; margin-bottom: .2rem; }
@@ -204,9 +214,51 @@ table.raspored { width: 100%; border-collapse: collapse; min-width: 460px; }
 
 /* --------------------------------------------------------------- galerija */
 .galerija { display: grid; gap: .8rem; margin-top: 1.8rem; grid-template-columns: repeat(2, 1fr); }
+.galerija-stavka {
+  padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--zaobljenje);
+  overflow: hidden; line-height: 0;
+}
 .galerija img {
   width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
   border-radius: var(--zaobljenje); border: 1px solid var(--boja-linija);
+  transition: transform .25s ease;
+}
+.galerija-stavka:hover img { transform: scale(1.04); }
+
+/* ---------------------------------------------------- veliki prikaz (lightbox) */
+.lightbox {
+  border: 0; padding: 0; background: rgba(18, 12, 10, .94);
+  width: 100%; max-width: 100%; height: 100%; max-height: 100%;
+  overflow: hidden; color: #fff;
+}
+.lightbox::backdrop { background: rgba(18, 12, 10, .92); }
+.lb-okvir {
+  margin: 0; height: 100%; display: grid; align-content: center; justify-items: center;
+  gap: .9rem; padding: 3.5rem 1rem;
+}
+.lb-okvir img {
+  max-width: min(100%, 1400px); max-height: 78vh; width: auto; height: auto;
+  border-radius: var(--zaobljenje); box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+}
+.lb-okvir figcaption { font-size: .95rem; opacity: .85; text-align: center; max-width: 60ch; }
+
+.lb-zatvori, .lb-strelica {
+  position: fixed; z-index: 2; background: rgba(255, 255, 255, .12); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .28); border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; line-height: 1; backdrop-filter: blur(4px);
+  transition: background-color .15s;
+}
+.lb-zatvori:hover, .lb-strelica:hover { background: rgba(255, 255, 255, .26); }
+.lb-zatvori { top: 1rem; right: 1rem; width: 44px; height: 44px; font-size: 1.7rem; }
+.lb-strelica { top: 50%; transform: translateY(-50%); width: 52px; height: 52px; font-size: 2.2rem; }
+.lb-lijevo { left: .8rem; }
+.lb-desno { right: .8rem; }
+
+@media (max-width: 640px) {
+  .lb-strelica { width: 46px; height: 46px; top: auto; bottom: 1.2rem; transform: none; }
+  .lb-lijevo { left: 1.2rem; }
+  .lb-desno { right: 1.2rem; }
+  .lb-okvir { padding: 3.5rem .6rem 5.5rem; }
 }
 
 /* --------------------------------------------------------------- sakramenti */

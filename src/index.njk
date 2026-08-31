@@ -116,7 +116,10 @@ layout: osnovni.njk
     <h2>Galerija</h2>
     <div class="galerija">
       {% for s in galerija.slike %}
-      <img src="{{ s.url }}" alt="{{ s.opis }}" loading="lazy" decoding="async" width="900" height="600">
+      {# gumb umjesto slike: otvara veliki prikaz i radi tipkovnicom #}
+      <button type="button" class="galerija-stavka" data-veliki="{{ s.url | replace("w=900", "w=1600") }}" data-opis="{{ s.opis }}">
+        <img src="{{ s.url }}" alt="{{ s.opis }}" loading="lazy" decoding="async" width="900" height="600">
+      </button>
       {% endfor %}
     </div>
   </div>
@@ -174,3 +177,14 @@ layout: osnovni.njk
     </div>
   </div>
 </section>
+
+<!-- ============================ VELIKI PRIKAZ SLIKE ============================ -->
+<dialog id="lightbox" class="lightbox" aria-label="Pregled fotografije">
+  <button type="button" class="lb-zatvori" data-akcija="zatvori" aria-label="Zatvori (Esc)">&times;</button>
+  <button type="button" class="lb-strelica lb-lijevo" data-akcija="prethodna" aria-label="Prethodna fotografija">&#8249;</button>
+  <figure class="lb-okvir">
+    <img id="lb-slika" src="" alt="">
+    <figcaption id="lb-opis"></figcaption>
+  </figure>
+  <button type="button" class="lb-strelica lb-desno" data-akcija="sljedeca" aria-label="Sljedeća fotografija">&#8250;</button>
+</dialog>
