@@ -3,7 +3,12 @@ layout: osnovni.njk
 ---
 <!-- ============================ 1. NASLOVNA ============================ -->
 <section class="hero">
-  <img class="hero-slika" src="{{ slike.hero }}" alt="{{ slike.heroOpis }}" width="1600" height="900" fetchpriority="high" decoding="async">
+  {# Dvije verzije iste fotografije: uspravniji kadar za mobitel, široki za računalo. #}
+  <picture class="hero-slika-omot">
+    <source media="(max-width: 700px)" srcset="{{ slike.heroMobitel or slike.hero }}">
+    <img class="hero-slika" src="{{ slike.hero }}" alt="{{ slike.heroOpis }}"
+         width="1600" height="800" fetchpriority="high" decoding="async">
+  </picture>
   <div class="hero-preklop"></div>
   <div class="omot hero-sadrzaj">
     <p class="natpis svijetli">{{ zupa.biskupija }}</p>

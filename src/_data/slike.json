@@ -1,7 +1,8 @@
 {
-  "_uputa": "PROMIJENI: glavne slike stranice. Za hero koristi široki kadar (oko 2:1) na kojem se vide zvonik i križ — inače ga rezanje na širokim ekranima odsiječe.",
+  "_uputa": "PROMIJENI: glavne fotografije. 'hero' je široki kadar za računalo (oko 2:1), 'heroMobitel' uspravniji kadar iste fotografije za mobitel (oko 8:7) — na uskom ekranu široki kadar odsiječe zvonik. Na obje mora biti vidljivo da je riječ o crkvi.",
   "hero": "https://images.unsplash.com/photo-1783613754312-4c2dafd89d55?w=1600&h=800&fit=crop&crop=top&q=60&fm=webp&auto=format",
   "heroOpis": "Pročelje župne crkve sa zvonikom i križem",
   "ozupi": "https://images.unsplash.com/photo-1569758884145-6a2e8a00e539?w=1000&q=60&fm=webp&auto=format",
-  "ozupiOpis": "Unutrašnjost crkve"
+  "ozupiOpis": "Unutrašnjost crkve",
+  "heroMobitel": "https://images.unsplash.com/photo-1783613754312-4c2dafd89d55?w=900&h=790&fit=crop&crop=top&q=60&fm=webp&auto=format"
 }

@@ -124,7 +124,8 @@ collections:
         label: "Glavne fotografije"
         file: "src/_data/slike.json"
         fields:
-          - { name: hero, label: "Naslovna fotografija", widget: image }
+          - { name: hero, label: "Naslovna fotografija (široki kadar, za računalo)", widget: image }
+          - { name: heroMobitel, label: "Naslovna fotografija za mobitel (uspravniji kadar)", widget: image, required: false }
           - { name: heroOpis, label: "Opis naslovne fotografije", widget: string }
           - { name: ozupi, label: "Fotografija uz „O župi”", widget: image }
           - { name: ozupiOpis, label: "Opis te fotografije", widget: string }
