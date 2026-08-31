@@ -270,23 +270,6 @@ table.raspored { width: 100%; border-collapse: collapse; min-width: 460px; }
 .lb-lijevo { left: .8rem; }
 .lb-desno { right: .8rem; }
 
-/* Na mobitelu fotografija ide kao banner, a tekst ispod nje: široki hero bi
-   pri rezanju odsjekao zvonik, a ovako se vidi cijela crkva i tekst je čitljiv
-   bez tamnog preljeva preko fotografije. */
-@media (max-width: 700px) {
-  .hero { display: block; min-height: 0; }
-  .hero-slika-omot { position: static; }
-  .hero-slika {
-    position: static; width: 100%; height: auto;
-    aspect-ratio: 8 / 7; object-position: center;
-  }
-  .hero-preklop { display: none; }
-  .hero-sadrzaj {
-    background: var(--boja-glavna-tamna);
-    padding: 1.8rem 0 2.4rem;
-  }
-}
-
 @media (max-width: 640px) {
   .lb-strelica { width: 46px; height: 46px; top: auto; bottom: 1.2rem; transform: none; }
   .lb-lijevo { left: 1.2rem; }
