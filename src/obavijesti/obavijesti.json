@@ -1,0 +1,8 @@
+{
+  "layout": "obavijest.njk",
+  "permalink": "/obavijesti/{{ page.fileSlug }}/index.html",
+  "eleventyComputed": {
+    "naslov": "{{ title }}",
+    "opis": "{{ sazetak }}"
+  }
+}

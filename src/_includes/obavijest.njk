@@ -1,0 +1,16 @@
+---
+layout: osnovni.njk
+---
+<article class="omot uska clanak">
+  <p class="natpis"><a href="/obavijesti/">← Sve obavijesti</a></p>
+  <h1>{{ title }}</h1>
+  <p class="datum"><time datetime="{{ date | datumIso }}">{{ date | datumHr }}</time></p>
+
+  {% if slika %}
+  <img class="clanak-slika" src="{{ slika }}" alt="{{ title }}" loading="lazy" decoding="async" width="900" height="560">
+  {% endif %}
+
+  <div class="tekst">
+    {{ content | safe }}
+  </div>
+</article>

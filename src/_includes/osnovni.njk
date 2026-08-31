@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if naslov %}{{ naslov }} — {% endif %}{{ zupa.naziv }}{% if not naslov %}, {{ zupa.mjesto }}{% endif %}</title>
+  <meta name="description" content="{{ opis or zupa.pozdrav | skrati(155) }}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontovi: serif za naslove (tradicija), sans-serif za tekst (čitljivost).
+       PROMIJENI: ako mijenjaš fontove, promijeni i --font-naslov / --font-tekst u stil.css -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/css/stil.css">
+
+  <meta property="og:title" content="{{ zupa.naziv }}">
+  <meta property="og:description" content="{{ zupa.pozdrav | skrati(155) }}">
+  <meta property="og:type" content="website">
+</head>
+<body>
+  <a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+
+  <header class="zaglavlje">
+    <div class="omot zaglavlje-red">
+      <a class="marka" href="/">
+        <span class="marka-znak" aria-hidden="true">✝</span>
+        <span>
+          <strong>{{ zupa.kratkiNaziv }}</strong>
+          <small>{{ zupa.mjesto }}</small>
+        </span>
+      </a>
+
+      <button class="izbornik-gumb" id="izbornik-gumb" aria-expanded="false" aria-controls="izbornik">
+        <span class="vizualno-skriveno">Izbornik</span>
+        <span class="crtice" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+
+      <nav class="izbornik" id="izbornik" aria-label="Glavni izbornik">
+        <a href="/#raspored">Raspored misa</a>
+        <a href="/obavijesti/">Obavijesti</a>
+        <a href="/#o-zupi">O župi</a>
+        <a href="/#galerija">Galerija</a>
+        <a href="/#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="sadrzaj">
+    {{ content | safe }}
+  </main>
+
+  <footer class="podnozje">
+    <div class="omot podnozje-mreza">
+      <div>
+        <p class="podnozje-naziv">{{ zupa.naziv }}</p>
+        <p>{{ zupa.adresa }}</p>
+        <p><a href="tel:{{ zupa.telefon | replace(" ", "") }}">{{ zupa.telefon }}</a> · <a href="mailto:{{ zupa.email }}">{{ zupa.email }}</a></p>
+      </div>
+      <div>
+        <p class="podnozje-naslov">Brze poveznice</p>
+        <ul class="popis-bez">
+          <li><a href="/#raspored">Raspored sv. misa</a></li>
+          <li><a href="/obavijesti/">Obavijesti</a></li>
+          <li><a href="/#sakramenti">Sakramenti</a></li>
+          <li><a href="/#kontakt">Kontakt i uredovno vrijeme</a></li>
+        </ul>
+      </div>
+      <div>
+        {% if zupa.drustvene.length %}
+        <p class="podnozje-naslov">Pratite nas</p>
+        <ul class="popis-bez">
+          {% for m in zupa.drustvene %}<li><a href="{{ m.url }}" rel="noopener">{{ m.naziv }}</a></li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+    <div class="omot podnozje-dno">
+      <p>© {{ site.godina }} {{ zupa.naziv }}, {{ zupa.mjesto }}. Sva prava pridržana.</p>
+      <p><a href="/admin/">Uređivanje sadržaja</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/glavno.js" defer></script>
+</body>
+</html>

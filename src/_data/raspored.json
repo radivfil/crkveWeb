@@ -1,0 +1,16 @@
+{
+  "_uputa": "Raspored sv. misa. Uređuje se kroz CMS: /admin -> Postavke -> Raspored sv. misa.",
+  "napomena": "Blagdanom koji pada u tjednu misa je u 18:00. Promjene se objavljuju u Obavijestima.",
+  "termini": [
+    { "dan": "Nedjelja", "vremena": "8:00 · 10:00 (za djecu) · 18:00", "mjesto": "Župna crkva", "istaknuto": true },
+    { "dan": "Ponedjeljak", "vremena": "18:00", "mjesto": "Župna crkva", "istaknuto": false },
+    { "dan": "Utorak", "vremena": "18:00", "mjesto": "Župna crkva", "istaknuto": false },
+    { "dan": "Srijeda", "vremena": "7:30", "mjesto": "Kapela sv. Ane", "istaknuto": false },
+    { "dan": "Četvrtak", "vremena": "18:00 · klanjanje nakon mise", "mjesto": "Župna crkva", "istaknuto": false },
+    { "dan": "Petak", "vremena": "18:00", "mjesto": "Župna crkva", "istaknuto": false },
+    { "dan": "Subota", "vremena": "8:00 · 18:00 (nedjeljna)", "mjesto": "Župna crkva", "istaknuto": true }
+  ],
+  "ispovijed": "Pola sata prije svake sv. mise i na zamolbu.",
+  "krstenja": "Nedjeljom u 11:00, uz prijavu tjedan dana ranije.",
+  "vjencanja": "Subotom, uz dogovor u župnom uredu najmanje tri mjeseca ranije."
+}

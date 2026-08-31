@@ -1,0 +1,130 @@
+# Decap CMS — postavke uređivanja sadržaja.
+# PROMIJENI za svaku župu: backend.repo i backend.base_url (OAuth posrednik).
+backend:
+  name: github
+  repo: KORISNIK/REPOZITORIJ        # PROMIJENI: npr. filip/zupa-demo-selo
+  branch: main
+  base_url: https://OAUTH-POSREDNIK.example.workers.dev   # PROMIJENI: vidi README, korak 2
+
+# Omogućuje uređivanje s lokalnog računala bez GitHub prijave:
+#   npm run cms   (u drugom terminalu)  pa otvori http://localhost:8080/admin/
+local_backend: true
+
+publish_mode: simple
+locale: hr
+
+media_folder: "src/slike/upload"     # kamo se spremaju uploadane slike u repozitoriju
+public_folder: "/slike/upload"       # kako se te slike adresiraju na stranici
+
+collections:
+  # ---------------------------------------------------------------- obavijesti
+  - name: obavijesti
+    label: Obavijesti
+    label_singular: Obavijest
+    folder: "src/obavijesti"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date | date('DD.MM.YYYY.')}} — {{title}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { name: title, label: "Naslov", widget: string }
+      - { name: date, label: "Datum", widget: datetime, date_format: "DD.MM.YYYY.", time_format: false, picker_utc: true }
+      - { name: slika, label: "Slika (nije obavezna)", widget: image, required: false }
+      - { name: sazetak, label: "Kratki sažetak (prikazuje se na kartici)", widget: text, required: false }
+      - { name: body, label: "Tekst obavijesti", widget: markdown }
+
+  # ---------------------------------------------------------------- postavke
+  - name: postavke
+    label: Postavke
+    files:
+      - name: zupa
+        label: "Podaci o župi i kontakt"
+        file: "src/_data/zupa.json"
+        fields:
+          - { name: naziv, label: "Puni naziv župe", widget: string }
+          - { name: mjesto, label: "Mjesto", widget: string }
+          - { name: kratkiNaziv, label: "Kratki naziv (zaglavlje)", widget: string }
+          - { name: biskupija, label: "(Nad)biskupija", widget: string }
+          - { name: pozdrav, label: "Pozdravni tekst na naslovnoj", widget: text }
+          - { name: adresa, label: "Adresa", widget: string }
+          - { name: telefon, label: "Telefon", widget: string }
+          - { name: mobitel, label: "Mobitel", widget: string, required: false }
+          - { name: email, label: "E-mail", widget: string }
+          - name: uredovnoVrijeme
+            label: "Uredovno vrijeme"
+            widget: list
+            fields:
+              - { name: dani, label: "Dani", widget: string }
+              - { name: vrijeme, label: "Vrijeme", widget: string }
+          - { name: iban, label: "IBAN za donacije", widget: string, required: false }
+          - { name: prikaziIban, label: "Prikaži IBAN na stranici", widget: boolean, default: true }
+          - { name: mapaEmbed, label: "URL karte (embed)", widget: string, required: false }
+          - { name: mapaLink, label: "Poveznica na kartu", widget: string, required: false }
+          - name: drustvene
+            label: "Društvene mreže"
+            widget: list
+            required: false
+            fields:
+              - { name: naziv, label: "Naziv", widget: string }
+              - { name: url, label: "Poveznica", widget: string }
+
+      - name: raspored
+        label: "Raspored sv. misa"
+        file: "src/_data/raspored.json"
+        fields:
+          - name: termini
+            label: "Termini po danima"
+            widget: list
+            fields:
+              - { name: dan, label: "Dan", widget: string }
+              - { name: vremena, label: "Vremena (odvoji s ·)", widget: string }
+              - { name: mjesto, label: "Mjesto", widget: string, required: false }
+              - { name: istaknuto, label: "Istakni redak", widget: boolean, default: false }
+          - { name: napomena, label: "Napomena ispod tablice", widget: text, required: false }
+          - { name: ispovijed, label: "Ispovijed", widget: string, required: false }
+          - { name: krstenja, label: "Krštenja", widget: string, required: false }
+          - { name: vjencanja, label: "Vjenčanja", widget: string, required: false }
+
+      - name: ozupi
+        label: "O župi"
+        file: "src/_data/ozupi.json"
+        fields:
+          - { name: zastitnik, label: "Zaštitnik", widget: string }
+          - { name: blagdan, label: "Dan zaštitnika", widget: string }
+          - { name: osnovana, label: "Godina osnutka", widget: string, required: false }
+          - { name: povijest, label: "Kratka povijest", widget: text }
+          - name: zupnik
+            label: "Župnik"
+            widget: object
+            fields:
+              - { name: ime, label: "Ime i prezime", widget: string }
+              - { name: titula, label: "Služba", widget: string }
+              - { name: rijec, label: "Riječ župnika", widget: text }
+              - { name: foto, label: "Fotografija", widget: image, required: false }
+          - name: zajednice
+            label: "Župne zajednice"
+            widget: list
+            required: false
+            fields:
+              - { name: naziv, label: "Naziv", widget: string }
+              - { name: opis, label: "Opis", widget: string }
+
+      - name: galerija
+        label: "Galerija"
+        file: "src/_data/galerija.json"
+        fields:
+          - name: slike
+            label: "Fotografije"
+            widget: list
+            fields:
+              - { name: url, label: "Fotografija", widget: image }
+              - { name: opis, label: "Opis (za pristupačnost)", widget: string }
+
+      - name: slike
+        label: "Glavne fotografije"
+        file: "src/_data/slike.json"
+        fields:
+          - { name: hero, label: "Naslovna fotografija", widget: image }
+          - { name: heroOpis, label: "Opis naslovne fotografije", widget: string }
+          - { name: ozupi, label: "Fotografija uz „O župi”", widget: image }
+          - { name: ozupiOpis, label: "Opis te fotografije", widget: string }

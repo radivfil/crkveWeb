@@ -1,0 +1,18 @@
+{
+  "_uputa": "Tekst o župi i podaci o župniku. Uređuje se kroz CMS: /admin -> Postavke -> O župi.",
+  "zastitnik": "Sv. Ivan Krstitelj",
+  "blagdan": "24. lipnja",
+  "osnovana": "1789.",
+  "povijest": "Župa je osnovana krajem 18. stoljeća, a današnja župna crkva sagrađena je na mjestu starije drvene kapele. Kroz stoljeća je nekoliko puta obnavljana, a posljednja veća obnova pročelja i krovišta dovršena je uz pomoć župljana i donatora. Danas župa okuplja vjernike iz sedam okolnih naselja.",
+  "zupnik": {
+    "ime": "vlč. Ivan Horvat",
+    "titula": "župnik",
+    "rijec": "Vrata župnog ureda otvorena su svima — za razgovor, ispovijed ili dogovor oko sakramenata. Ako me ne zateknete, slobodno nazovite ili pišite e-poštom.",
+    "foto": "/slike/zupnik-placeholder.svg"
+  },
+  "zajednice": [
+    { "naziv": "Župni zbor", "opis": "Proba četvrtkom u 19:00 u župnoj dvorani." },
+    { "naziv": "Ministranti", "opis": "Susreti subotom u 10:00." },
+    { "naziv": "Caritas župe", "opis": "Podjela paketa prve subote u mjesecu." }
+  ]
+}

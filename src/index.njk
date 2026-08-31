@@ -1,0 +1,176 @@
+---
+layout: osnovni.njk
+---
+<!-- ============================ 1. NASLOVNA ============================ -->
+<section class="hero">
+  <img class="hero-slika" src="{{ slike.hero }}" alt="{{ slike.heroOpis }}" width="1600" height="900" fetchpriority="high" decoding="async">
+  <div class="hero-preklop"></div>
+  <div class="omot hero-sadrzaj">
+    <p class="natpis svijetli">{{ zupa.biskupija }}</p>
+    <h1>{{ zupa.naziv }}</h1>
+    <p class="hero-mjesto">{{ zupa.mjesto }}</p>
+    <p class="hero-tekst">{{ zupa.pozdrav }}</p>
+    <p class="hero-akcije">
+      <a class="gumb gumb-glavni" href="#raspored">Raspored sv. misa</a>
+      <a class="gumb gumb-obrub" href="#kontakt">Kontakt</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============================ 2. RASPORED MISA ============================ -->
+<section class="odsjek" id="raspored">
+  <div class="omot">
+    <p class="natpis">Raspored</p>
+    <h2>Svete mise</h2>
+
+    <div class="tablica-omot">
+      <table class="raspored">
+        <caption class="vizualno-skriveno">Raspored svetih misa po danima</caption>
+        <thead>
+          <tr><th scope="col">Dan</th><th scope="col">Vrijeme</th><th scope="col">Mjesto</th></tr>
+        </thead>
+        <tbody>
+          {% for t in raspored.termini %}
+          <tr{% if t.istaknuto %} class="istaknuto"{% endif %}>
+            <th scope="row">{{ t.dan }}</th>
+            <td>{{ t.vremena }}</td>
+            <td>{{ t.mjesto }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% if raspored.napomena %}<p class="napomena">{{ raspored.napomena }}</p>{% endif %}
+  </div>
+</section>
+
+<!-- ============================ 3. OBAVIJESTI ============================ -->
+<section class="odsjek odsjek-krem" id="obavijesti">
+  <div class="omot">
+    <div class="odsjek-zaglavlje">
+      <div>
+        <p class="natpis">Iz župe</p>
+        <h2>Obavijesti</h2>
+      </div>
+      <a class="poveznica-strelica" href="/obavijesti/">Sve obavijesti</a>
+    </div>
+
+    <div class="kartice">
+      {% for o in collections.obavijesti %}
+      {% if loop.index <= 3 %}
+      <article class="kartica">
+        {% if o.data.slika %}
+        <a href="{{ o.url }}" class="kartica-slika-veza" tabindex="-1" aria-hidden="true">
+          <img src="{{ o.data.slika }}" alt="" loading="lazy" decoding="async" width="600" height="360">
+        </a>
+        {% endif %}
+        <div class="kartica-tijelo">
+          <p class="datum"><time datetime="{{ o.date | datumIso }}">{{ o.date | datumHr }}</time></p>
+          <h3><a href="{{ o.url }}">{{ o.data.title }}</a></h3>
+          <p>{{ o.data.sazetak or o.templateContent | striptags | skrati(140) }}</p>
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 4. O ŽUPI ============================ -->
+<section class="odsjek" id="o-zupi">
+  <div class="omot dvostupac">
+    <div>
+      <p class="natpis">O nama</p>
+      <h2>O župi</h2>
+      <p class="uvod">Zaštitnik: <strong>{{ ozupi.zastitnik }}</strong> · blagdan {{ ozupi.blagdan }}{% if ozupi.osnovana %} · župa osnovana {{ ozupi.osnovana }}{% endif %}</p>
+      <p>{{ ozupi.povijest }}</p>
+
+      {% if ozupi.zajednice.length %}
+      <ul class="zajednice">
+        {% for z in ozupi.zajednice %}
+        <li><strong>{{ z.naziv }}</strong><span>{{ z.opis }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="stupac-slika">
+      <img src="{{ slike.ozupi }}" alt="{{ slike.ozupiOpis }}" loading="lazy" decoding="async" width="1000" height="700">
+      <figure class="zupnik">
+        <img src="{{ ozupi.zupnik.foto }}" alt="{{ ozupi.zupnik.ime }}" loading="lazy" decoding="async" width="120" height="120">
+        <figcaption>
+          <strong>{{ ozupi.zupnik.ime }}</strong>
+          <span>{{ ozupi.zupnik.titula }}</span>
+          <p>„{{ ozupi.zupnik.rijec }}”</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 5. GALERIJA ============================ -->
+<section class="odsjek odsjek-krem" id="galerija">
+  <div class="omot">
+    <p class="natpis">Iz života župe</p>
+    <h2>Galerija</h2>
+    <div class="galerija">
+      {% for s in galerija.slike %}
+      <img src="{{ s.url }}" alt="{{ s.opis }}" loading="lazy" decoding="async" width="900" height="600">
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. SAKRAMENTI I KONTAKT ============================ -->
+<section class="odsjek" id="sakramenti">
+  <div class="omot">
+    <p class="natpis">Sakramenti</p>
+    <h2>Ispovijed, krštenja i vjenčanja</h2>
+    <div class="sakramenti">
+      {% if raspored.ispovijed %}<div class="okvir"><h3>Ispovijed</h3><p>{{ raspored.ispovijed }}</p></div>{% endif %}
+      {% if raspored.krstenja %}<div class="okvir"><h3>Krštenja</h3><p>{{ raspored.krstenja }}</p></div>{% endif %}
+      {% if raspored.vjencanja %}<div class="okvir"><h3>Vjenčanja</h3><p>{{ raspored.vjencanja }}</p></div>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="odsjek odsjek-tamni" id="kontakt">
+  <div class="omot dvostupac">
+    <div>
+      <p class="natpis svijetli">Kontakt</p>
+      <h2>Župni ured</h2>
+
+      <dl class="kontakt">
+        <dt>Adresa</dt><dd>{{ zupa.adresa }}</dd>
+        <dt>Telefon</dt><dd><a href="tel:{{ zupa.telefon | replace(" ", "") }}">{{ zupa.telefon }}</a></dd>
+        {% if zupa.mobitel %}<dt>Mobitel</dt><dd><a href="tel:{{ zupa.mobitel | replace(" ", "") }}">{{ zupa.mobitel }}</a></dd>{% endif %}
+        <dt>E-mail</dt><dd><a href="mailto:{{ zupa.email }}">{{ zupa.email }}</a></dd>
+      </dl>
+
+      <h3>Uredovno vrijeme</h3>
+      <table class="uredovno">
+        <tbody>
+        {% for u in zupa.uredovnoVrijeme %}
+          <tr><th scope="row">{{ u.dani }}</th><td>{{ u.vrijeme }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+
+      {% if zupa.prikaziIban and zupa.iban %}
+      <div class="iban">
+        <p class="natpis svijetli">Donacije</p>
+        <p>Priloge za potrebe župe možete uplatiti na:</p>
+        <p class="iban-broj">{{ zupa.iban }}</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div>
+      {% if zupa.mapaEmbed %}
+      <iframe class="mapa" src="{{ zupa.mapaEmbed }}" title="Karta — {{ zupa.naziv }}" loading="lazy"></iframe>
+      {% if zupa.mapaLink %}<p><a class="poveznica-strelica svijetla" href="{{ zupa.mapaLink }}" rel="noopener">Otvori kartu</a></p>{% endif %}
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+{
+  "_uputa": "Galerija. Uređuje se kroz CMS: /admin -> Postavke -> Galerija. Za nove slike koristi upload; ove su placeholderi s Unsplasha.",
+  "slike": [
+    { "url": "https://images.unsplash.com/photo-1473177104440-ffee2f376098?w=900&q=60&fm=webp&auto=format", "opis": "Unutrašnjost župne crkve" },
+    { "url": "https://images.unsplash.com/photo-1574642631319-ee4e726c5888?w=900&q=60&fm=webp&auto=format", "opis": "Klupe pripremljene za nedjeljnu misu" },
+    { "url": "https://images.unsplash.com/photo-1569759276108-31b8e7e43e7b?w=900&q=60&fm=webp&auto=format", "opis": "Oslikani strop svetišta" },
+    { "url": "https://images.unsplash.com/photo-1476873282730-9018f17bdf4e?w=900&q=60&fm=webp&auto=format", "opis": "Zavjetne svijeće" },
+    { "url": "https://images.unsplash.com/photo-1656106474662-dc2b9b2b1e6f?w=900&q=60&fm=webp&auto=format", "opis": "Zvono na tornju" },
+    { "url": "https://images.unsplash.com/photo-1551634979-443bd43773cf?w=900&q=60&fm=webp&auto=format", "opis": "Pogled prema glavnom oltaru" }
+  ]
+}

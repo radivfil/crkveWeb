@@ -1,0 +1,25 @@
+{
+  "_uputa": "PROMIJENI: sve u ovoj datoteci mijenja se za svaku novu župu. Uređuje se i kroz CMS: /admin -> Postavke -> Podaci o župi.",
+  "naziv": "Župa sv. Ivana Krstitelja",
+  "mjesto": "Demo Selo",
+  "kratkiNaziv": "Župa sv. Ivana Krstitelja",
+  "biskupija": "Demo nadbiskupija",
+  "pozdrav": "Dobro došli u našu župnu zajednicu. Ovdje ćete naći raspored svetih misa, obavijesti iz župe i sve kontakte — na jednom mjestu, dostupno i s mobitela.",
+  "adresa": "Trg sv. Ivana 1, 10000 Demo Selo",
+  "telefon": "01 2345 678",
+  "mobitel": "091 234 5678",
+  "email": "zupa@demo-selo.hr",
+  "uredovnoVrijeme": [
+    { "dani": "Ponedjeljak – petak", "vrijeme": "9:00 – 11:00 i 17:00 – 18:30" },
+    { "dani": "Subota", "vrijeme": "9:00 – 11:00" },
+    { "dani": "Nedjelja", "vrijeme": "po dogovoru nakon sv. mise" }
+  ],
+  "iban": "HR12 3456 7890 1234 5678 9",
+  "prikaziIban": true,
+  "mapaEmbed": "https://www.openstreetmap.org/export/embed.html?bbox=15.94%2C45.79%2C16.02%2C45.83&layer=mapnik",
+  "mapaLink": "https://www.openstreetmap.org/#map=14/45.81/15.98",
+  "drustvene": [
+    { "naziv": "Facebook", "url": "https://facebook.com/" },
+    { "naziv": "YouTube", "url": "https://youtube.com/" }
+  ]
+}

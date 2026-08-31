@@ -1,0 +1,8 @@
+<!-- Namjerno nije fotografija stvarne osobe: predstavljati tuđe lice kao župnika
+     bilo bi obmanjujuće. Zamijeni fotografijom župnika kroz CMS. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Mjesto za fotografiju župnika">
+  <rect width="120" height="120" fill="#F7F1E8"/>
+  <circle cx="60" cy="46" r="19" fill="#D9CBB8"/>
+  <path d="M22 108c0-21 17-33 38-33s38 12 38 33z" fill="#D9CBB8"/>
+  <path d="M57 30h6v7h7v6h-7v12h-6V43h-7v-6h7z" fill="#A8853B"/>
+</svg>

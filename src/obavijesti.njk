@@ -1,0 +1,29 @@
+---
+layout: osnovni.njk
+permalink: /obavijesti/index.html
+naslov: Obavijesti
+opis: Obavijesti i vijesti iz župe — raspored, blagdani, događanja.
+---
+<section class="odsjek">
+  <div class="omot">
+    <p class="natpis">Iz župe</p>
+    <h1>Obavijesti</h1>
+
+    <div class="kartice">
+      {% for o in collections.obavijesti %}
+      <article class="kartica">
+        {% if o.data.slika %}
+        <a href="{{ o.url }}" class="kartica-slika-veza" tabindex="-1" aria-hidden="true">
+          <img src="{{ o.data.slika }}" alt="" loading="lazy" decoding="async" width="600" height="360">
+        </a>
+        {% endif %}
+        <div class="kartica-tijelo">
+          <p class="datum"><time datetime="{{ o.date | datumIso }}">{{ o.date | datumHr }}</time></p>
+          <h2><a href="{{ o.url }}">{{ o.data.title }}</a></h2>
+          <p>{{ o.data.sazetak or o.templateContent | striptags | skrati(140) }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
