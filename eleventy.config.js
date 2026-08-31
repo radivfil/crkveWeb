@@ -1,6 +1,12 @@
 // Eleventy konfiguracija. Ovdje rijetko treba išta mijenjati za novog klijenta —
 // sve što se mijenja po župi je u src/_data/*.json i src/css/stil.css.
+const { HtmlBasePlugin } = require("@11ty/eleventy");
+
 module.exports = function (eleventyConfig) {
+  // Prepisuje sve apsolutne putanje (/css/..., /obavijesti/...) kad stranica
+  // NIJE na korijenu domene — npr. korisnik.github.io/repo/.
+  // Prefiks se postavlja s --pathprefix pri buildu; lokalno je "/".
+  eleventyConfig.addPlugin(HtmlBasePlugin);
   // statičke datoteke idu 1:1 u _site
   eleventyConfig.addPassthroughCopy({ "src/css": "css" });
   eleventyConfig.addPassthroughCopy({ "src/js": "js" });
@@ -38,8 +44,9 @@ module.exports = function (eleventyConfig) {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    // PROMIJENI: ako stranica NIJE na korijenu domene (npr. GitHub Pages
-    // projektna stranica korisnik.github.io/repo), stavi "/repo/" ovdje.
-    pathPrefix: "/",
+    // Prefiks putanje. Workflow ga postavlja automatski:
+    //   - vlastita domena (postoji src/CNAME) -> "/"
+    //   - projektna stranica korisnik.github.io/repo -> "/repo/"
+    pathPrefix: process.env.PATH_PREFIX || "/",
   };
 };

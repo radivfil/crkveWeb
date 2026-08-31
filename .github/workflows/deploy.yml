@@ -25,7 +25,17 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
+      - name: Odredi prefiks putanje
+        id: prefiks
+        run: |
+          if [ -f src/CNAME ]; then
+            echo "vrijednost=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "vrijednost=/${{ github.event.repository.name }}/" >> "$GITHUB_OUTPUT"
+          fi
       - run: npm run build
+        env:
+          PATH_PREFIX: ${{ steps.prefiks.outputs.vrijednost }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
