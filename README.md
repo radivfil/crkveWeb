@@ -68,6 +68,12 @@ pretraži repozitorij po toj riječi.
 
 ### c) Fotografije
 
+Naslovna se postavlja **dvaput**: `hero` (široki kadar ~2:1, za računalo) i
+`heroMobitel` (uspravniji kadar ~8:7, za mobitel). Na uskom ekranu široki kadar
+odsiječe zvonik, pa se koristi drugi izrez iste fotografije preko `<picture>`.
+Ako `heroMobitel` izostaviš, koristi se ista slika kao za računalo.
+
+
 Placeholderi su vanjski Unsplash URL-ovi da demo odmah izgleda gotovo. Za pravu
 župu zamijeni ih fotografijama župe (kroz CMS ili ručno u `src/slike/`).
 Fotografija župnika namjerno je SVG silueta, ne fotografija stvarne osobe —
