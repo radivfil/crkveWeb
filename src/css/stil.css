@@ -180,6 +180,21 @@ table.raspored { width: 100%; border-collapse: collapse; min-width: 460px; }
 .raspored td { font-variant-numeric: tabular-nums; }
 .napomena { margin-top: 1rem; color: var(--boja-tekst-prigusen); font-size: .95rem; }
 
+/* Na mobitelu tablica postaje popis po danu — raspored misa je najvažniji
+   sadržaj i ne smije tražiti vodoravno skrolanje. */
+@media (max-width: 620px) {
+  .tablica-omot { overflow-x: visible; }
+  table.raspored { min-width: 0; }
+  .raspored thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .raspored tbody tr { display: block; padding: .85rem 1.1rem; border-bottom: 1px solid var(--boja-linija); }
+  .raspored tbody tr:last-child { border-bottom: 0; }
+  .raspored tbody th, .raspored tbody td { display: block; padding: 0; border: 0; }
+  .raspored tbody th { font-size: 1.05rem; margin-bottom: .15rem; }
+  .raspored tbody td { font-size: .97rem; }
+  .raspored tbody td[data-oznaka="Mjesto"] { color: var(--boja-tekst-prigusen); font-size: .9rem; }
+  .raspored tbody td[data-oznaka="Mjesto"]:empty { display: none; }
+}
+
 /* --------------------------------------------------------------- kartice */
 .kartice { display: grid; gap: 1.4rem; margin-top: 1.8rem; }
 .kartica {

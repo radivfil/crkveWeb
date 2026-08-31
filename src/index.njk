@@ -33,8 +33,8 @@ layout: osnovni.njk
           {% for t in raspored.termini %}
           <tr{% if t.istaknuto %} class="istaknuto"{% endif %}>
             <th scope="row">{{ t.dan }}</th>
-            <td>{{ t.vremena }}</td>
-            <td>{{ t.mjesto }}</td>
+            <td data-oznaka="Vrijeme">{{ t.vremena }}</td>
+            <td data-oznaka="Mjesto">{{ t.mjesto }}</td>
           </tr>
           {% endfor %}
         </tbody>
